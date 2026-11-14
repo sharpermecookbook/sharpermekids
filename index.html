@@ -60,48 +60,14 @@ footer{padding-block:28px 32px;font-size:13px;color:var(--soft);border-top:1px s
   nav{gap:16px}
 }
 body{background:#FBF8F2}
-.wash{position:fixed;inset:-6%;width:112%;height:112%;z-index:-1;filter:blur(14px)}
+.wash{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:#FBF8F2 url(img/wash.jpg) center/cover no-repeat;transform:translateZ(0);pointer-events:none}
 .page{background:var(--cream);max-width:1120px;margin:44px auto;border-radius:30px;box-shadow:0 30px 60px -30px rgba(27,42,74,.35)}
 .outer{padding-inline:44px}
 @media (max-width:820px){.outer{padding-inline:14px}.page{margin:18px auto;border-radius:22px}}
 </style>
 </head>
 <body>
-<svg class="wash" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    
-    <filter id="bleed" x="-30%" y="-30%" width="160%" height="160%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="4" seed="11" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="88" xChannelSelector="R" yChannelSelector="G"/>
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
-    <filter id="bleed2" x="-30%" y="-30%" width="160%" height="160%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="5" seed="29" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="64" xChannelSelector="R" yChannelSelector="B"/>
-      <feGaussianBlur stdDeviation="5"/>
-    </filter>
-    
-    <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="5"/>
-      <feColorMatrix type="saturate" values="0"/>
-    </filter>
-  </defs>
-  
-  <g filter="url(#bleed)">
-    <ellipse cx="105" cy="80" rx="265" ry="180" fill="#F59E0B" opacity="0.78"/>
-    <ellipse cx="905" cy="105" rx="235" ry="170" fill="#A855F7" opacity="0.68"/>
-    <ellipse cx="975" cy="530" rx="195" ry="215" fill="#4F6BF6" opacity="0.58"/>
-    <ellipse cx="870" cy="940" rx="245" ry="170" fill="#F59E0B" opacity="0.62"/>
-    <ellipse cx="130" cy="915" rx="260" ry="175" fill="#10B981" opacity="0.66"/>
-    <ellipse cx="30" cy="490" rx="180" ry="205" fill="#F43F5E" opacity="0.52"/>
-  </g>
-  <g filter="url(#bleed2)">
-    <ellipse cx="520" cy="35" rx="165" ry="95" fill="#F43F5E" opacity="0.5"/>
-    <ellipse cx="470" cy="985" rx="205" ry="105" fill="#A855F7" opacity="0.48"/>
-    <ellipse cx="255" cy="150" rx="115" ry="80" fill="#F43F5E" opacity="0.42"/>
-  </g>
-  <rect width="1000" height="1000" filter="url(#grain)" opacity="0.075"/>
-</svg>
+<div class="wash" aria-hidden="true"></div>
 <div class="outer"><div class="page"><div class="wrap">
   <header>
     <img src="img/logo.png" alt="Sharper Me">
