@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharper Me &middot; Personalized activity magazines for kids</title>
+<meta name="description" content="Sharper Me makes personalized learning and activity magazines for children aged 4 to 8, with a free poster, gift and custom gift pouch in every copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&family=Poppins:wght@500;600&display=swap">
+<style>
+:root{--cream:#F7F0DF;--paper:#FFFCF4;--ink:#38362F;--soft:#6F675A;--navy:#1B2A4A;--edge:#E6DAC0;
+  --earth:#2D6A4F;--solar:#4A0E8F;--holly:#A61E2A;--gold:#B4651C}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+.kick{font:600 12px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+header{padding-block:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header img{width:170px}
+nav{display:flex;gap:22px;font:500 14px Poppins,sans-serif}
+nav a{color:var(--navy);text-decoration:none}
+nav a:hover{color:var(--gold)}
+.hero{padding-block:40px 64px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);margin-top:14px}
+.hero p{font-size:18px;color:var(--soft);max-width:34ch;margin:18px 0 0}
+.btn{display:inline-block;margin-top:28px;background:var(--navy);color:var(--paper);font:600 15px Poppins,sans-serif;padding:13px 26px;border-radius:999px;text-decoration:none}
+.btn:hover{background:var(--gold)}
+.fan{position:relative;height:420px}
+.fan img{position:absolute;width:52%;border-radius:6px;box-shadow:0 18px 40px -18px rgba(27,42,74,.55)}
+.fan img:nth-child(1){left:0;top:40px;transform:rotate(-7deg)}
+.fan img:nth-child(2){left:48%;top:40px;transform:rotate(7deg)}
+.fan img:nth-child(3){left:24%;top:0;z-index:2}
+section{padding-block:64px;border-top:1px solid var(--edge)}
+.about{display:grid;grid-template-columns:1fr 1.6fr;gap:48px}
+.about h2,.mags h2,.incl h2,.contact h2{font-size:clamp(28px,3.6vw,38px);margin-top:12px}
+.about p{margin:0;max-width:62ch;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.mag{background:var(--paper);border:1px solid var(--edge);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.mag img{aspect-ratio:210/297;width:100%;object-fit:cover}
+.mag .b{padding:18px 20px 22px;border-top:4px solid var(--c)}
+.mag .tag{font:600 11.5px Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.mag h3{font-size:23px;margin-top:6px}
+.mag p{margin:8px 0 0;font-size:15px;color:var(--soft)}
+.incl ul{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.incl li{background:var(--paper);border:1px solid var(--edge);border-radius:12px;padding:16px 18px}
+.incl li b{display:block;font:600 16px Poppins,sans-serif;color:var(--navy)}
+.incl li span{font-size:14.5px;color:var(--soft)}
+.contact .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.contact a{display:inline-flex;flex-direction:column;background:var(--paper);border:1px solid var(--edge);border-radius:12px;padding:14px 20px;text-decoration:none;color:var(--navy);min-width:0}
+.contact a small{font:600 11px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.contact a span{font:500 16px Inter,sans-serif;overflow-wrap:anywhere}
+footer{padding-block:28px 32px;font-size:13px;color:var(--soft);border-top:1px solid var(--edge)}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:20px;padding-block:20px 48px}
+  .fan{height:min(92vw,420px)}
+  .about{grid-template-columns:1fr;gap:16px}
+  .grid{grid-template-columns:1fr;max-width:420px}
+  nav{gap:16px}
+}
+body{background:#FBF8F2}
+.wash{position:fixed;inset:-6%;width:112%;height:112%;z-index:-1;filter:blur(14px)}
+.page{background:var(--cream);max-width:1120px;margin:44px auto;border-radius:30px;box-shadow:0 30px 60px -30px rgba(27,42,74,.35)}
+.outer{padding-inline:44px}
+@media (max-width:820px){.outer{padding-inline:14px}.page{margin:18px auto;border-radius:22px}}
+</style>
+</head>
+<body>
+<svg class="wash" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    
+    <filter id="bleed" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="4" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="88" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="bleed2" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="5" seed="29" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="64" xChannelSelector="R" yChannelSelector="B"/>
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="5"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  
+  <g filter="url(#bleed)">
+    <ellipse cx="105" cy="80" rx="265" ry="180" fill="#F59E0B" opacity="0.78"/>
+    <ellipse cx="905" cy="105" rx="235" ry="170" fill="#A855F7" opacity="0.68"/>
+    <ellipse cx="975" cy="530" rx="195" ry="215" fill="#4F6BF6" opacity="0.58"/>
+    <ellipse cx="870" cy="940" rx="245" ry="170" fill="#F59E0B" opacity="0.62"/>
+    <ellipse cx="130" cy="915" rx="260" ry="175" fill="#10B981" opacity="0.66"/>
+    <ellipse cx="30" cy="490" rx="180" ry="205" fill="#F43F5E" opacity="0.52"/>
+  </g>
+  <g filter="url(#bleed2)">
+    <ellipse cx="520" cy="35" rx="165" ry="95" fill="#F43F5E" opacity="0.5"/>
+    <ellipse cx="470" cy="985" rx="205" ry="105" fill="#A855F7" opacity="0.48"/>
+    <ellipse cx="255" cy="150" rx="115" ry="80" fill="#F43F5E" opacity="0.42"/>
+  </g>
+  <rect width="1000" height="1000" filter="url(#grain)" opacity="0.075"/>
+</svg>
+<div class="outer"><div class="page"><div class="wrap">
+  <header>
+    <img src="img/logo.png" alt="Sharper Me">
+    <nav><a href="#about">About</a><a href="#magazines">Magazines</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="kick">Ages 4&ndash;8 &middot; Houston, Texas</span>
+      <h1>Activity magazines with your child&rsquo;s name on every page</h1>
+      <p>Themed, screen-free learning and play, with a free poster, gift and gift pouch in every copy.</p>
+      <a class="btn" href="https://www.etsy.com/shop/SharperMeKids">Shop on Etsy</a>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <img src="img/earth.jpg" alt="">
+      <img src="img/jingle.jpg" alt="">
+      <img src="img/solar.jpg" alt="">
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <div><span class="kick">About us</span><h2>Learning, play and a little bit of magic</h2></div>
+    <p>Sharper Me is a children&rsquo;s learning and activity magazine designed to inspire creativity, curiosity, and imagination in children aged 4-8. Available in both personalized and non-personalized editions, each magazine features beautifully designed, themed pages filled with fun, educational, and engaging activities. Our personalized editions incorporate the child&rsquo;s name throughout the magazine, making every page feel uniquely their own. Each magazine also comes with a complimentary poster, a special gift, and a custom gift pouch, creating a thoughtful, ready-to-give present. Our special holiday edition is perfect for Christmas gifting, keeping little minds entertained during school breaks, and providing a fun, screen-free activity for children to enjoy at home. Sharper Me brings together learning, play, and personalization to create a memorable experience that children will love.</p>
+  </section>
+
+  <section id="magazines" class="mags">
+    <span class="kick">Our magazines</span>
+    <h2>Three adventures so far</h2>
+    <div class="grid">
+      <article class="mag" style="--c:var(--earth)">
+        <img src="img/earth.jpg" alt="Earth Exploration magazine cover">
+        <div class="b"><span class="tag">Issue 1 &middot; Ages 4&ndash;5</span><h3>Earth Exploration</h3>
+        <p>Discover adventure around the globe, from Arctic counting to a rainforest trek, a volcano and a magical waterfall.</p></div>
+      </article>
+      <article class="mag" style="--c:var(--solar)">
+        <img src="img/solar.jpg" alt="Solar System Mission magazine cover">
+        <div class="b"><span class="tag">Issue 2 &middot; Ages 6&ndash;8</span><h3>Solar System Mission</h3>
+        <p>Blast off across the solar system with space math, a Mars rover, an orbital maze and a secret message to crack.</p></div>
+      </article>
+      <article class="mag" style="--c:var(--holly)">
+        <img src="img/jingle.jpg" alt="Jingle Bell Journey magazine cover">
+        <div class="b"><span class="tag">Holiday edition &middot; Ages 4&ndash;6</span><h3>Jingle Bell Journey</h3>
+        <p>Journey through a Christmas wonderland to Santa&rsquo;s Grotto, find Dasher&rsquo;s lost bell and wind your way down Candy Cane Lane.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="incl">
+    <span class="kick">In every copy</span>
+    <h2>What&rsquo;s included</h2>
+    <ul>
+      <li><b>20-page magazine</b><span>Puzzles, mazes, coloring, writing, drawing and a sticker scene</span></li>
+      <li><b>Pull-out poster</b><span>A themed A4 poster for their wall</span></li>
+      <li><b>Custom gift pouch</b><span>Two sticker sheets and a Sharper Me pencil</span></li>
+      <li><b>A themed gift</b><span>A keepsake to match each adventure</span></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <span class="kick">Say hello</span>
+    <h2>Order or get in touch</h2>
+    <div class="links">
+      <a href="https://www.etsy.com/shop/SharperMeKids"><small>Etsy</small><span>SharperMeKids</span></a>
+      <a href="https://www.instagram.com/sharpermekids"><small>Instagram</small><span>@sharpermekids</span></a>
+      <a href="mailto:contact@sharpermekids.com"><small>Email</small><span>contact@sharpermekids.com</span></a>
+    </div>
+  </section>
+
+  <footer>&copy; 2026 Sharper Me &middot; Not suitable for children under 3 years (small parts).</footer>
+</div></div></div>
+</body>
+</html>
