@@ -151,8 +151,8 @@ function refresh(){
   $("#total").textContent = "$" + total;
   const link = PAY_LINKS[total];
   $("#pay").classList.toggle("booth", !link);
-  $("#pay").innerHTML = link ? `Pay with ${APPLE}Pay` : `Place order`;
-  $("#pay").setAttribute("aria-label", link ? `Pay $${total} with Apple Pay` : `Place order, $${total}`);
+  $("#pay").innerHTML = link ? `Buy with ${APPLE}Pay` : `Place order`;
+  $("#pay").setAttribute("aria-label", link ? `Buy with Apple Pay, $${total}` : `Place order, $${total}`);
 }
 function check(){
   let ok = true;
