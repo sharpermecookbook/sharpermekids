@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Order a personalized magazine &middot; Sharper Me</title>
-<meta name="description" content="Order a Sharper Me activity magazine personalized with your child's name.">
+<title>Order a magazine &middot; Sharper Me</title>
+<meta name="description" content="Order a Sharper Me activity magazine, personalized with your child's name or generic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&family=Poppins:wght@500;600&display=swap">
 <style>
-/* Order page (2026-12-02, Shikha): personalized copies only, live total, pay at the bottom.
+/* Order page (2026-12-02, Shikha): personalized ($30) or generic ($20) copies, live total, Apple Pay at the bottom.
    Orders go into the "Sharper Me - Order" Google Form -> Dropbox/Sharper Me/Orders/Magazine orders (scan to order).xlsx.
-   Payment: set PAY_LINKS below to Stripe Payment Links (Apple Pay shows on iPhone); until then "pay at the booth". */
+   Payment: PAY_LINKS = Square payment links, one per order total ($20-$150, exact amount, redirect to ?paid=1). */
 :root{--cream:#F7F0DF;--paper:#FFFCF4;--ink:#38362F;--soft:#6F675A;--navy:#1B2A4A;--edge:#E6DAC0;
   --earth:#2D6A4F;--solar:#4A0E8F;--holly:#A61E2A;--gold:#B4651C}
 *{box-sizing:border-box}
@@ -33,7 +33,12 @@ h2{font:600 12px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:upperc
 .mag{border:2px solid var(--edge);border-radius:12px;background:#fff;padding:6px;cursor:pointer;text-align:center;font:500 12px/1.25 Poppins,sans-serif;color:var(--navy)}
 .mag img{width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:6px;display:block;margin-bottom:5px}
 .mag small{display:block;color:var(--soft);font:400 11px Inter,sans-serif}
-.mag input{position:absolute;opacity:0;pointer-events:none}
+.mag input,.kind input{position:absolute;opacity:0;pointer-events:none}
+.kind{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kind label{border:2px solid var(--edge);border-radius:12px;background:#fff;padding:9px 10px;cursor:pointer;text-align:center;font:600 14px/1.2 Poppins,sans-serif;color:var(--navy)}
+.kind label small{display:block;font:400 12px Inter,sans-serif;color:var(--soft);margin-top:2px}
+.kind label:has(input:checked){border-color:var(--navy);box-shadow:0 0 0 1px var(--navy) inset;background:var(--paper)}
+.copy.generic .kid{display:none}
 .mag:has(input:checked){border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
 label.f{display:block;font:500 13px Poppins,sans-serif;color:var(--navy);margin:10px 0 4px}
 input[type=text],input[type=email],textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--edge);border-radius:10px;padding:11px 12px}
@@ -66,8 +71,8 @@ textarea{min-height:84px;resize:vertical}
   <header><a href="/"><img src="../img/logo.png" alt="Sharper Me"></a></header>
 
   <form id="f" novalidate>
-    <h1>Order a personalized magazine</h1>
-    <p class="lead">Made with your child&rsquo;s name and mailed to you. <b>$30 a copy</b>, shipping included.</p>
+    <h1>Order a magazine</h1>
+    <p class="lead"><b>$30</b> personalized with your child&rsquo;s name, or <b>$20</b> generic. Mailed to you, shipping included.</p>
 
     <h2>Your copies</h2>
     <div id="copies"></div>
@@ -93,6 +98,7 @@ textarea{min-height:84px;resize:vertical}
 <template id="tpl">
   <div class="copy">
     <div class="top"><span class="n"></span><button type="button" class="rm">Remove</button></div>
+    <div class="kind"></div>
     <div class="fld kid"><label class="f">Child&rsquo;s first name</label><input type="text" autocomplete="off" autocapitalize="words" maxlength="20" placeholder="As you&rsquo;d like it printed"><div class="err">Please add their first name</div></div>
     <div class="fld pick"><div class="mags"></div><div class="err">Please pick a magazine</div></div>
   </div>
@@ -100,8 +106,14 @@ textarea{min-height:84px;resize:vertical}
 
 <script>
 // ---- set these once Stripe is ready: total copies -> Stripe Payment Link for that many personalized copies
-const PAY_LINKS = {};   // e.g. {1:"https://buy.stripe.com/...", 2:"...", ...}
-const PRICE = 30;
+// Square payment links (NVS Partners LLC / Sharper Me), keyed by order total in dollars. Made 2 Dec 2026.
+const PAY_LINKS = {
+  20:"https://square.link/u/MM647GlR", 30:"https://square.link/u/3FBCYO9l", 40:"https://square.link/u/V71uYPnT",
+  50:"https://square.link/u/eGg3uHtU", 60:"https://square.link/u/gu6BfuXM", 70:"https://square.link/u/JJobbZke",
+  80:"https://square.link/u/RZ4s5jsP", 90:"https://square.link/u/8w5FoS6L", 100:"https://square.link/u/oNj47rJ7",
+  110:"https://square.link/u/B7lz7PH0", 120:"https://square.link/u/BornlZNI", 130:"https://square.link/u/xCuA1PRL",
+  140:"https://square.link/u/MbKt5DRN", 150:"https://square.link/u/sHu3ec63"};
+const PRICE = {named: 30, generic: 20};
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSf9yVsZVUEjGF1rHjc7O-J33EElKL4Zo5PO141qIYtBNtyNWA/formResponse";
 const E = {name:"entry.2104353265", email:"entry.1257052960", mags:"entry.1093228833", withName:"entry.413851470",
            kids:"entry.1248173305", copies:"entry.1696707201", addr:"entry.990399292"};
@@ -116,6 +128,10 @@ const $ = s => document.querySelector(s);
 let uid = 0;
 function addCopy(){
   const node = $("#tpl").content.firstElementChild.cloneNode(true), id = "m" + (uid++);
+  node.querySelector(".kind").innerHTML =
+    `<label><input type="radio" name="k${id}" value="named" checked>Personalized<small>With their name · $30</small></label>` +
+    `<label><input type="radio" name="k${id}" value="generic">Generic<small>No name · $20</small></label>`;
+  node.querySelectorAll(".kind input").forEach(i => i.addEventListener("change", () => { node.classList.toggle("generic", node.querySelector(".kind input:checked").value === "generic"); refresh(); }));
   node.querySelector(".mags").innerHTML = MAGS.map((m, i) =>
     `<label class="mag" style="--c:${m.c}"><input type="radio" name="${id}" value="${i}"><img src="${m.img}" alt="">${m.short}<small>${m.sub}</small></label>`).join("");
   node.querySelector(".rm").onclick = () => { node.remove(); refresh(); };
@@ -124,14 +140,16 @@ function addCopy(){
   $("#copies").append(node); refresh();
 }
 function copies(){
-  return [...document.querySelectorAll(".copy")].map(el => ({el, kid: el.querySelector(".kid input").value.trim(),
-    mag: el.querySelector(".mags input:checked")?.value}));
+  return [...document.querySelectorAll(".copy")].map(el => {
+    const kind = el.querySelector(".kind input:checked").value;
+    return {el, kind, kid: kind === "named" ? el.querySelector(".kid input").value.trim() : "", mag: el.querySelector(".mags input:checked")?.value};
+  });
 }
 function refresh(){
-  const cs = copies(), n = cs.length, total = n * PRICE;
+  const cs = copies(), n = cs.length, total = cs.reduce((t, c) => t + PRICE[c.kind], 0);
   cs.forEach((c, i) => { c.el.querySelector(".n").textContent = "Copy " + (i + 1); c.el.querySelector(".rm").classList.toggle("hide", n === 1); });
   $("#total").textContent = "$" + total;
-  const link = PAY_LINKS[n];
+  const link = PAY_LINKS[total];
   $("#pay").classList.toggle("booth", !link);
   $("#pay").innerHTML = link ? `Pay with ${APPLE}Pay` : `Place order`;
   $("#pay").setAttribute("aria-label", link ? `Pay $${total} with Apple Pay` : `Place order, $${total}`);
@@ -139,7 +157,7 @@ function refresh(){
 function check(){
   let ok = true;
   const bad = (fld, cond) => { fld.classList.toggle("bad", cond); if (cond) ok = false; };
-  copies().forEach(c => { bad(c.el.querySelector(".kid"), !c.kid); bad(c.el.querySelector(".pick"), c.mag === undefined); });
+  copies().forEach(c => { bad(c.el.querySelector(".kid"), c.kind === "named" && !c.kid); bad(c.el.querySelector(".pick"), c.mag === undefined); });
   bad($("#name").closest(".fld"), !$("#name").value.trim());
   bad($("#email").closest(".fld"), !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#email").value.trim()));
   bad($("#addr").closest(".fld"), !$("#addr").value.trim());
@@ -150,13 +168,15 @@ $("#add").onclick = addCopy;
 document.querySelectorAll("#name,#email,#addr").forEach(i => i.addEventListener("input", () => i.closest(".fld").classList.remove("bad")));
 $("#pay").onclick = async () => {
   if (!check()) return;
-  const cs = copies(), n = cs.length, link = PAY_LINKS[n];
+  const cs = copies(), n = cs.length, total = cs.reduce((t, c) => t + PRICE[c.kind], 0), link = PAY_LINKS[total];
   const body = new URLSearchParams();
   body.append(E.name, $("#name").value.trim());
   body.append(E.email, $("#email").value.trim());
   [...new Set(cs.map(c => +c.mag))].sort().forEach(i => body.append(E.mags, MAGS[i].key));
-  body.append(E.withName, "Yes, with their name ($30)");
-  body.append(E.kids, cs.map(c => `${c.kid} - ${MAGS[c.mag].short}`).join("; ") + (link ? " [paying online]" : ""));
+  const named = cs.filter(c => c.kind === "named").length;
+  body.append(E.withName, named ? "Yes, with their name ($30)" : "No name ($20)");
+  body.append(E.kids, cs.map(c => c.kind === "named" ? `${c.kid} - ${MAGS[c.mag].short}` : `Generic - ${MAGS[c.mag].short}`).join("; ") +
+    ` [total $${total}${link ? ", paying online" : ", pay later"}]`);
   body.append(E.copies, String(n));
   body.append(E.addr, $("#addr").value.trim());
   $("#pay").disabled = true; $("#pay").textContent = "Sending…";
@@ -168,16 +188,16 @@ $("#pay").onclick = async () => {
     return;
   }
   if (link) {
-    location.href = link + "?prefilled_email=" + encodeURIComponent($("#email").value.trim());
+    location.href = link;
     return;
   }
   $("#f").classList.add("hide"); $("#bar").classList.add("hide"); $("#done").classList.remove("hide");
-  $("#doneMsg").textContent = `We've got your order for ${n} personalized ${n === 1 ? "copy" : "copies"} ($${n * PRICE}). Please pay at the booth.`;
+  $("#doneMsg").textContent = `We've got your order for ${n} ${n === 1 ? "copy" : "copies"} ($${total}). We'll be in touch about payment.`;
   scrollTo(0, 0);
 };
 if (new URLSearchParams(location.search).has("paid")) {
   $("#f").classList.add("hide"); $("#bar").classList.add("hide"); $("#done").classList.remove("hide");
-  $("#doneMsg").textContent = "Your payment went through and your order is in. We'll make your personalized copy and mail it to you.";
+  $("#doneMsg").textContent = "Your payment went through and your order is in. We'll get your magazine ready and mail it to you.";
 } else addCopy();
 </script>
 </body>
