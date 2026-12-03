@@ -93,7 +93,7 @@ body{background:#FBF8F2}
 .page{background:var(--cream);max-width:1120px;margin:44px auto;border-radius:30px;box-shadow:0 30px 60px -30px rgba(27,42,74,.35)}
 .outer{padding-inline:44px}
 @media (max-width:820px){.outer{padding-inline:14px}.page{margin:18px auto;border-radius:22px}}
-.peek .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px;margin-top:30px}
+.peek .row{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 20px;margin-top:30px}.peek .row figure{flex:0 0 calc(25% - 15px)}
 .peek figure,.gal figure{margin:0}
 .peek figure{scroll-snap-align:start}
 .peek img{width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:8px;border:1px solid var(--edge);box-shadow:0 14px 28px -18px rgba(27,42,74,.5);background:#fff}
@@ -105,7 +105,7 @@ figcaption b{display:block;font-weight:600;color:var(--c,var(--navy));font-size:
 .peek h2,.gal h2{font-size:clamp(28px,3.6vw,38px);margin-top:12px}
 .incl ul{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:820px){.gal .ph{grid-template-columns:1fr 1fr;gap:10px}.incl ul{grid-template-columns:1fr}
-.peek .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;gap:16px}}
+.peek .row{display:grid;flex-wrap:nowrap;justify-content:normal;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;gap:16px}}
 </style>
 </head>
 <body>
@@ -163,11 +163,10 @@ figcaption b{display:block;font-weight:600;color:var(--c,var(--navy));font-size:
     <h2>Twenty pages of their own adventure</h2>
     <p class="hint">Every page is made for one child, with their name in the headings, the activities and the certificate at the end.</p>
     <div class="row">
-      <figure style="--c:var(--earth)"><img src="img/pages/earth-2.jpg" alt="Earth Exploration page: A welcome page with their name" loading="lazy"><figcaption><b>Earth Exploration</b>A welcome page with their name</figcaption></figure>
-      <figure style="--c:var(--earth)"><img src="img/pages/earth-6.jpg" alt="Earth Exploration page: I-spy on the savannah" loading="lazy"><figcaption><b>Earth Exploration</b>I-spy on the savannah</figcaption></figure>
-      <figure style="--c:var(--earth)"><img src="img/pages/earth-15.jpg" alt="Earth Exploration page: Red Canyon maze" loading="lazy"><figcaption><b>Earth Exploration</b>Red Canyon maze</figcaption></figure>
-      <figure style="--c:var(--solar)"><img src="img/pages/solar-7.jpg" alt="Solar System Mission page: Color the Mars rover" loading="lazy"><figcaption><b>Solar System Mission</b>Color the Mars rover</figcaption></figure>
-      <figure style="--c:var(--solar)"><img src="img/pages/solar-15.jpg" alt="Solar System Mission page: Orbital maze" loading="lazy"><figcaption><b>Solar System Mission</b>Orbital maze</figcaption></figure>
+      <figure style="--c:var(--earth)"><img src="img/pages/earth-3.jpg" alt="Earth Exploration page: Trace their name" loading="lazy"><figcaption><b>Earth Exploration</b>Trace their name</figcaption></figure>
+      <figure style="--c:var(--earth)"><img src="img/pages/earth-4.jpg" alt="Earth Exploration page: Counting in the Arctic" loading="lazy"><figcaption><b>Earth Exploration</b>Counting in the Arctic</figcaption></figure>
+      <figure style="--c:var(--solar)"><img src="img/pages/solar-14.jpg" alt="Solar System Mission page: Galaxy word search" loading="lazy"><figcaption><b>Solar System Mission</b>Galaxy word search</figcaption></figure>
+      <figure style="--c:var(--solar)"><img src="img/pages/solar-8.jpg" alt="Solar System Mission page: Spot the difference" loading="lazy"><figcaption><b>Solar System Mission</b>Spot the difference</figcaption></figure>
       <figure style="--c:var(--holly)"><img src="img/pages/jingle-13.jpg" alt="Jingle Bell Journey page: Race to Santa&rsquo;s Grotto game" loading="lazy"><figcaption><b>Jingle Bell Journey</b>Race to Santa&rsquo;s Grotto game</figcaption></figure>
       <figure style="--c:var(--holly)"><img src="img/pages/jingle-15.jpg" alt="Jingle Bell Journey page: Candy Cane maze" loading="lazy"><figcaption><b>Jingle Bell Journey</b>Candy Cane maze</figcaption></figure>
       <figure style="--c:var(--holly)"><img src="img/pages/jingle-19.jpg" alt="Jingle Bell Journey page: Their own certificate" loading="lazy"><figcaption><b>Jingle Bell Journey</b>Their own certificate</figcaption></figure>
