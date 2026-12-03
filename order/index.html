@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Order a personalized magazine &middot; Sharper Me</title>
+<meta name="description" content="Order a Sharper Me activity magazine personalized with your child's name.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&family=Poppins:wght@500;600&display=swap">
+<style>
+/* Order page (2026-12-02, Shikha): personalized copies only, live total, pay at the bottom.
+   Orders go into the "Sharper Me - Order" Google Form -> Dropbox/Sharper Me/Orders/Magazine orders (scan to order).xlsx.
+   Payment: set PAY_LINKS below to Stripe Payment Links (Apple Pay shows on iPhone); until then "pay at the booth". */
+:root{--cream:#F7F0DF;--paper:#FFFCF4;--ink:#38362F;--soft:#6F675A;--navy:#1B2A4A;--edge:#E6DAC0;
+  --earth:#2D6A4F;--solar:#4A0E8F;--holly:#A61E2A;--gold:#B4651C}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;background:#FBF8F2}
+.wash{position:fixed;inset:0;height:100lvh;z-index:-1;background:#FBF8F2 url(../img/wash.jpg) center/cover no-repeat;pointer-events:none}
+.page{background:var(--cream);max-width:620px;margin:28px auto 140px;border-radius:26px;box-shadow:0 30px 60px -30px rgba(27,42,74,.35);padding:26px 24px 30px}
+@media (max-width:660px){.page{margin:12px 10px 140px;padding:20px 16px 24px;border-radius:20px}}
+header{text-align:center}
+header img{width:150px;margin:0 auto;display:block}
+h1{font-family:Fraunces,Georgia,serif;color:var(--navy);font-weight:600;font-size:30px;line-height:1.15;text-align:center;margin:14px 0 4px;text-wrap:balance}
+.lead{text-align:center;color:var(--soft);margin:0 0 22px;font-size:15px}
+.lead b{color:var(--navy);font-weight:600}
+h2{font:600 12px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:24px 0 10px}
+.copy{background:var(--paper);border:1px solid var(--edge);border-radius:16px;padding:14px;margin-bottom:12px;position:relative}
+.copy .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.copy .n{font:600 14px Poppins,sans-serif;color:var(--navy)}
+.copy .rm{background:none;border:0;color:var(--soft);font:500 13px Poppins,sans-serif;cursor:pointer;padding:4px}
+.mags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mag{border:2px solid var(--edge);border-radius:12px;background:#fff;padding:6px;cursor:pointer;text-align:center;font:500 12px/1.25 Poppins,sans-serif;color:var(--navy)}
+.mag img{width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:6px;display:block;margin-bottom:5px}
+.mag small{display:block;color:var(--soft);font:400 11px Inter,sans-serif}
+.mag input{position:absolute;opacity:0;pointer-events:none}
+.mag:has(input:checked){border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+label.f{display:block;font:500 13px Poppins,sans-serif;color:var(--navy);margin:10px 0 4px}
+input[type=text],input[type=email],textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--edge);border-radius:10px;padding:11px 12px}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:transparent}
+textarea{min-height:84px;resize:vertical}
+.add{width:100%;background:none;border:2px dashed var(--edge);border-radius:14px;padding:12px;font:600 14px Poppins,sans-serif;color:var(--navy);cursor:pointer}
+.add:hover{border-color:var(--gold);color:var(--gold)}
+.note{font-size:13px;color:var(--soft);margin:10px 2px 0}
+.err{color:var(--holly);font:500 13px Inter,sans-serif;margin-top:4px;display:none}
+.bad .err{display:block}
+.bad input,.bad textarea,.bad .mags{outline:2px solid var(--holly);border-radius:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,252,244,.97);border-top:1px solid var(--edge);box-shadow:0 -10px 30px -20px rgba(27,42,74,.5);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.tot{flex:none}
+.tot small{display:block;font:500 12px Poppins,sans-serif;color:var(--soft)}
+.tot b{font:600 28px/1 Fraunces,Georgia,serif;color:var(--navy)}
+.pay{flex:1;height:52px;border:0;border-radius:12px;background:#000;color:#fff;font:600 17px -apple-system,BlinkMacSystemFont,Poppins,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.pay svg{height:22px;width:auto;fill:#fff}
+.pay[disabled]{opacity:.55;cursor:wait}
+.pay.booth{background:var(--navy)}
+.done{text-align:center;padding:30px 6px}
+.done h1{font-size:32px}
+.done p{color:var(--soft);font-size:16px;max-width:36ch;margin:10px auto 0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wash" aria-hidden="true"></div>
+<main class="page">
+  <header><a href="/"><img src="../img/logo.png" alt="Sharper Me"></a></header>
+
+  <form id="f" novalidate>
+    <h1>Order a personalized magazine</h1>
+    <p class="lead">Made with your child&rsquo;s name and mailed to you. <b>$30 a copy</b>, shipping included.</p>
+
+    <h2>Your copies</h2>
+    <div id="copies"></div>
+    <button type="button" class="add" id="add">+ Add another copy</button>
+
+    <h2>Your details</h2>
+    <div class="fld"><label class="f" for="name">Your name</label><input type="text" id="name" autocomplete="name"><div class="err">Please add your name</div></div>
+    <div class="fld"><label class="f" for="email">Email</label><input type="email" id="email" autocomplete="email" inputmode="email"><div class="err">Please add a valid email</div></div>
+    <div class="fld"><label class="f" for="addr">Shipping address</label><textarea id="addr" autocomplete="street-address"></textarea><div class="err">Please add your address</div></div>
+  </form>
+
+  <div class="done hide" id="done">
+    <h1>Thank you!</h1>
+    <p id="doneMsg"></p>
+  </div>
+</main>
+
+<div class="bar" id="bar"><div class="in">
+  <div class="tot"><small>Total</small><b id="total">$30</b></div>
+  <button class="pay" id="pay" type="button"></button>
+</div></div>
+
+<template id="tpl">
+  <div class="copy">
+    <div class="top"><span class="n"></span><button type="button" class="rm">Remove</button></div>
+    <div class="fld kid"><label class="f">Child&rsquo;s first name</label><input type="text" autocomplete="off" autocapitalize="words" maxlength="20" placeholder="As you&rsquo;d like it printed"><div class="err">Please add their first name</div></div>
+    <div class="fld pick"><div class="mags"></div><div class="err">Please pick a magazine</div></div>
+  </div>
+</template>
+
+<script>
+// ---- set these once Stripe is ready: total copies -> Stripe Payment Link for that many personalized copies
+const PAY_LINKS = {};   // e.g. {1:"https://buy.stripe.com/...", 2:"...", ...}
+const PRICE = 30;
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSf9yVsZVUEjGF1rHjc7O-J33EElKL4Zo5PO141qIYtBNtyNWA/formResponse";
+const E = {name:"entry.2104353265", email:"entry.1257052960", mags:"entry.1093228833", withName:"entry.413851470",
+           kids:"entry.1248173305", copies:"entry.1696707201", addr:"entry.990399292"};
+const MAGS = [
+  {key:"Earth Exploration (ages 4-5)", short:"Earth Exploration", sub:"Ages 4–5", img:"../img/earth.jpg", c:"var(--earth)"},
+  {key:"Solar System Mission (ages 6-8)", short:"Solar System Mission", sub:"Ages 6–8", img:"../img/solar.jpg", c:"var(--solar)"},
+  {key:"Jingle Bell Journey - Christmas special (ages 4-6)", short:"Jingle Bell Journey", sub:"Ages 4–6", img:"../img/jingle.jpg", c:"var(--holly)"},
+];
+const APPLE = '<svg viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9C3.7 4.8 2.1 5.8 1.2 7.3c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4zM11.6 3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>';
+
+const $ = s => document.querySelector(s);
+let uid = 0;
+function addCopy(){
+  const node = $("#tpl").content.firstElementChild.cloneNode(true), id = "m" + (uid++);
+  node.querySelector(".mags").innerHTML = MAGS.map((m, i) =>
+    `<label class="mag" style="--c:${m.c}"><input type="radio" name="${id}" value="${i}"><img src="${m.img}" alt="">${m.short}<small>${m.sub}</small></label>`).join("");
+  node.querySelector(".rm").onclick = () => { node.remove(); refresh(); };
+  node.addEventListener("input", () => { node.querySelectorAll(".fld").forEach(f => f.classList.remove("bad")); });
+  node.addEventListener("change", () => { node.querySelectorAll(".fld").forEach(f => f.classList.remove("bad")); });
+  $("#copies").append(node); refresh();
+}
+function copies(){
+  return [...document.querySelectorAll(".copy")].map(el => ({el, kid: el.querySelector(".kid input").value.trim(),
+    mag: el.querySelector(".mags input:checked")?.value}));
+}
+function refresh(){
+  const cs = copies(), n = cs.length, total = n * PRICE;
+  cs.forEach((c, i) => { c.el.querySelector(".n").textContent = "Copy " + (i + 1); c.el.querySelector(".rm").classList.toggle("hide", n === 1); });
+  $("#total").textContent = "$" + total;
+  const link = PAY_LINKS[n];
+  $("#pay").classList.toggle("booth", !link);
+  $("#pay").innerHTML = link ? `Pay with ${APPLE}Pay` : `Place order`;
+  $("#pay").setAttribute("aria-label", link ? `Pay $${total} with Apple Pay` : `Place order, $${total}`);
+}
+function check(){
+  let ok = true;
+  const bad = (fld, cond) => { fld.classList.toggle("bad", cond); if (cond) ok = false; };
+  copies().forEach(c => { bad(c.el.querySelector(".kid"), !c.kid); bad(c.el.querySelector(".pick"), c.mag === undefined); });
+  bad($("#name").closest(".fld"), !$("#name").value.trim());
+  bad($("#email").closest(".fld"), !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#email").value.trim()));
+  bad($("#addr").closest(".fld"), !$("#addr").value.trim());
+  if (!ok) document.querySelector(".bad")?.scrollIntoView({behavior: "smooth", block: "center"});
+  return ok;
+}
+$("#add").onclick = addCopy;
+document.querySelectorAll("#name,#email,#addr").forEach(i => i.addEventListener("input", () => i.closest(".fld").classList.remove("bad")));
+$("#pay").onclick = async () => {
+  if (!check()) return;
+  const cs = copies(), n = cs.length, link = PAY_LINKS[n];
+  const body = new URLSearchParams();
+  body.append(E.name, $("#name").value.trim());
+  body.append(E.email, $("#email").value.trim());
+  [...new Set(cs.map(c => +c.mag))].sort().forEach(i => body.append(E.mags, MAGS[i].key));
+  body.append(E.withName, "Yes, with their name ($30)");
+  body.append(E.kids, cs.map(c => `${c.kid} - ${MAGS[c.mag].short}`).join("; ") + (link ? " [paying online]" : ""));
+  body.append(E.copies, String(n));
+  body.append(E.addr, $("#addr").value.trim());
+  $("#pay").disabled = true; $("#pay").textContent = "Sending…";
+  try {
+    await fetch(FORM, {method: "POST", mode: "no-cors", body});
+  } catch (e) {
+    $("#pay").disabled = false; refresh();
+    alert("Sorry, your order didn't go through. Please check your connection and try again.");
+    return;
+  }
+  if (link) {
+    location.href = link + "?prefilled_email=" + encodeURIComponent($("#email").value.trim());
+    return;
+  }
+  $("#f").classList.add("hide"); $("#bar").classList.add("hide"); $("#done").classList.remove("hide");
+  $("#doneMsg").textContent = `We've got your order for ${n} personalized ${n === 1 ? "copy" : "copies"} ($${n * PRICE}). Please pay at the booth.`;
+  scrollTo(0, 0);
+};
+if (new URLSearchParams(location.search).has("paid")) {
+  $("#f").classList.add("hide"); $("#bar").classList.add("hide"); $("#done").classList.remove("hide");
+  $("#doneMsg").textContent = "Your payment went through and your order is in. We'll make your personalized copy and mail it to you.";
+} else addCopy();
+</script>
+</body>
+</html>
